@@ -12,6 +12,8 @@ A simple Java 17+ project using Javalin and BouncyCastle to:
 ## Setup
 
 ### 1. Generate Dev Keystore
+Change the values in the script to customize it.
+
 ```bash
 cd scripts
 ./generate-keystore.sh
@@ -19,7 +21,7 @@ cd scripts
 This creates `keystore.pfx` in the project root.
 
 ### 2. Configure
-Edit `config.properties`:
+Edit `config.properties` as per the values set in the above step.
 ```properties
 keystore.path=./keystore.pfx
 keystore.password=changeit
@@ -45,4 +47,24 @@ curl -X POST http://localhost:7070/sign -H "Content-Type: application/json" -d '
 curl -X POST http://localhost:7070/verify -H "Content-Type: application/json" -d '{"cms":"<paste-Base64-CMS>"}'
 ```
 
----
+#### Example Input for `/sign`
+
+    {
+        "hello": "world",
+        "status": true,
+        "cpa": 10.90
+    }
+
+#### Example Output from `/verify`
+
+    {
+    "signatureValid": true,
+    "payload": "{\n  \"hello\": \"world\",\n  \"status\": true,\n  \"cpa\": 10.90\n}",
+    "certificate": {
+        "subject": "OU=Tech, O=Dataharmoni, CN=Subhro",
+        "validFrom": "Wed Aug 27 16:53:38 IST 2025",
+        "issuer": "OU=Tech, O=Dataharmoni, CN=Subhro",
+        "validTo": "Thu Aug 27 16:53:38 IST 2026"
+     }
+    }
+
